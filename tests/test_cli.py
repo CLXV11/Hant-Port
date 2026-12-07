@@ -39,9 +39,9 @@ class FakeSock:
 def _transport(address, timeout=None):
     port = address[1]
     if port == 22:
-        return FakeSock([b"SSH-2.0-OpenSSH_8.9\r\n"])
+        return FakeSock([b"SSH-2.0-OpenSSH_8.9\\r\\n"])
     if port == 80:
-        return FakeSock([b"HTTP/1.1 200 OK\r\nServer: nginx\r\n\r\n"])
+        return FakeSock([b"HTTP/1.1 200 OK\\r\\nServer: nginx\\r\\n\\r\\n"])
     if port == 443:
         raise ConnectionRefusedError()
     return FakeSock([])
@@ -105,6 +105,12 @@ class TestBundle:
         r = subprocess.run([PY, f"{ROOT}/hant.py", "--help"],
                            capture_output=True, text=True, timeout=60)
         assert r.returncode == 0 and "scan" in r.stdout
+
+    def test_termux_launcher_uses_current_package(self):
+        r = subprocess.run([PY, f"{ROOT}/hant", "--version"],
+                           capture_output=True, text=True, timeout=30)
+        assert r.returncode == 0
+        assert "HANT PORT 1.2.1" in r.stdout
 
 
 class TestWatchAndSignals:
