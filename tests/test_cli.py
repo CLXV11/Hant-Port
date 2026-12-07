@@ -39,9 +39,9 @@ class FakeSock:
 def _transport(address, timeout=None):
     port = address[1]
     if port == 22:
-        return FakeSock([b"SSH-2.0-OpenSSH_8.9\\r\\n"])
+        return FakeSock([b"SSH-2.0-OpenSSH_8.9\r\n"])
     if port == 80:
-        return FakeSock([b"HTTP/1.1 200 OK\\r\\nServer: nginx\\r\\n\\r\\n"])
+        return FakeSock([b"HTTP/1.1 200 OK\r\nServer: nginx\r\n\r\n"])
     if port == 443:
         raise ConnectionRefusedError()
     return FakeSock([])
